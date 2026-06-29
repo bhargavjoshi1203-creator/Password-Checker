@@ -1,0 +1,50 @@
+<script>
+
+function checkPassword(){
+
+    let password = document.getElementById("password").value;
+    let score = 0;
+
+    if(password.length >= 8) score++;
+    if(/[A-Z]/.test(password)) score++;
+    if(/[a-z]/.test(password)) score++;
+    if(/[0-9]/.test(password)) score++;
+    if(/[!@#$%^&*]/.test(password)) score++;
+
+    if(score <= 2){
+        document.getElementById("passwordResult").innerHTML =
+        "❌ Weak Password";
+    }
+    else if(score <= 4){
+        document.getElementById("passwordResult").innerHTML =
+        "⚠️ Medium Password";
+    }
+    else{
+        document.getElementById("passwordResult").innerHTML =
+        "✅ Strong Password";
+    }
+}
+
+function checkURL(){
+
+    let url = document.getElementById("url").value;
+
+    if(url.startsWith("https://")){
+        document.getElementById("urlResult").innerHTML =
+        "✅ Safe URL (HTTPS)";
+    }
+    else{
+        document.getElementById("urlResult").innerHTML =
+        "⚠️ Suspicious URL (Not HTTPS)";
+    }
+}
+
+</script>
+
+<footer>
+    <h3>🛡️ Developed by Bhargav Joshi</h3>
+    <p>© 2026 Cybersecurity Toolkit | Secure the Digital World</p>
+</footer>
+
+</body>
+</html>
